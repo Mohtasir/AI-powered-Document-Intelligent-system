@@ -1,0 +1,27 @@
+{
+ "digital": {
+  "pages": 1000,
+  "invoices_in_file": 810,
+  "file_mb": 1.43,
+  "generation_s": 0.7,
+  "status": "completed",
+  "elapsed_s": 44.35,
+  "pages_per_s": 22.5,
+  "processing_ms": 44032,
+  "invoices_detected": 810,
+  "totals_exactly_correct": 810,
+  "totals_correct_pct": 100.0,
+  "peak_rss_mb": 221
+ },
+ "scanned_ocr": {
+  "pages": 40,
+  "status": "completed",
+  "elapsed_s": 54.3,
+  "s_per_page": 1.36,
+  "extrapolated_minutes_for_1000_pages": 22.6,
+  "invoices_in_file": 35,
+  "invoices_detected": 35,
+  "totals_correct_pct": 71.43,
+  "cpu_cores": 2
+ }
+}

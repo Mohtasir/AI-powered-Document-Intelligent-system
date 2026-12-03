@@ -1,0 +1,14 @@
+# runtime (version ranges so it installs on any platform/Python; exact tested pins are in requirements.lock.txt)
+starlette>=0.40
+uvicorn>=0.30
+python-multipart>=0.0.9
+pypdfium2>=4.30
+pdfplumber>=0.11
+pytesseract>=0.3.10
+opencv-python-headless>=4.8
+pillow>=10.0
+numpy>=1.26
+pandas>=2.1
+openpyxl>=3.1
+xlrd>=2.0
+requests>=2.31
