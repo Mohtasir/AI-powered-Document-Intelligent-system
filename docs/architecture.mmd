@@ -1,0 +1,44 @@
+flowchart TB
+  subgraph Client["Browser - React SPA"]
+    UI["Upload - Progress - Review - Correct - Search - Dashboard"]
+  end
+  subgraph API["API process - Starlette / uvicorn"]
+    MW["Middleware: API key - rate limit - security headers"]
+    REST["REST endpoints /api/*"]
+    STATIC["Static UI /"]
+  end
+  subgraph Q["Background workers - durable job queue"]
+    JQ[("jobs table: claim, retry, backoff, crash recovery")]
+    W["Worker threads"]
+  end
+  subgraph PIPE["Processing pipeline"]
+    DET["Content-based type detection"]
+    PDFN["PDF text layer - PDFium"]
+    OCR["Preprocess + Tesseract OCR - deskew - denoise"]
+    XL["Spreadsheet parser - openpyxl / xlrd / csv"]
+    SEG["Page segmentation: split multi-invoice files"]
+    EXT["Extraction: rules first, optional LLM, grounding guard"]
+  end
+  subgraph VAL["Validation and consistency"]
+    V1["Per-invoice rules: missing - arithmetic - confidence"]
+    V2["Cross-record: duplicates - PDF to Excel cross-verification"]
+  end
+  subgraph DB["Database - SQLite WAL, PostgreSQL ready"]
+    T1["documents - pages - jobs - events"]
+    T2["invoices - line_items - issues - corrections"]
+    T3["FTS5 keyword index + embedding vectors"]
+  end
+  FILES[("Original files - uuid names")]
+  UI -->|"multipart upload and polling"| MW --> REST
+  REST -->|"202 and enqueue"| JQ
+  REST --> FILES
+  JQ --> W --> DET
+  DET --> PDFN --> SEG
+  DET --> OCR --> SEG
+  DET --> XL
+  SEG --> EXT
+  XL --> EXT
+  EXT --> V1 --> V2 --> DB
+  W -->|"progress and events"| DB
+  REST <-->|"query, search, corrections"| DB
+  STATIC --> UI

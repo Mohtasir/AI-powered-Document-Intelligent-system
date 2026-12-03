@@ -1,0 +1,96 @@
+erDiagram
+  documents ||--o{ pages : has
+  documents ||--o{ invoices : yields
+  documents ||--o{ jobs : "queued as"
+  documents ||--o{ processing_events : logs
+  invoices ||--o{ line_items : contains
+  invoices ||--o{ validation_issues : "flagged by"
+  invoices ||--o{ corrections : "edited by"
+  documents ||--o{ chunks : indexed
+  documents {
+    int id PK
+    text original_name
+    text stored_name
+    text sha256 UK
+    text kind
+    text status
+    real progress
+    int page_count
+    int invoice_count
+    text error
+    int attempts
+    int processing_ms
+  }
+  pages {
+    int document_id PK
+    int page_no PK
+    text method
+    text text
+    real ocr_confidence
+  }
+  invoices {
+    int id PK
+    int document_id FK
+    text source_kind
+    text invoice_number
+    text invoice_key
+    text invoice_date
+    text supplier_name
+    text customer_name
+    real subtotal
+    real tax
+    real total
+    text currency
+    text fields_meta
+    text review_status
+    text cross_check
+  }
+  line_items {
+    int id PK
+    int invoice_id FK
+    int position
+    text description
+    real quantity
+    real unit_price
+    real amount
+  }
+  validation_issues {
+    int id PK
+    int invoice_id FK
+    text code
+    text severity
+    text field
+    text message
+    int resolved
+  }
+  corrections {
+    int id PK
+    int invoice_id FK
+    text field
+    text old_value
+    text new_value
+    text actor
+  }
+  jobs {
+    int id PK
+    int document_id FK
+    text status
+    int attempts
+    int max_attempts
+    real run_after
+  }
+  processing_events {
+    int id PK
+    int document_id FK
+    text stage
+    text level
+    text message
+    int duration_ms
+  }
+  chunks {
+    int id PK
+    text entity
+    int entity_id
+    int document_id FK
+    blob vec
+  }
