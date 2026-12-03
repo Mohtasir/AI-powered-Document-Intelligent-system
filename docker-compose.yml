@@ -1,0 +1,12 @@
+services:
+  docintel:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["docintel-data:/data"]
+    environment:
+      # DOCINTEL_API_KEY: change-me          # enable API-key auth
+      # ANTHROPIC_API_KEY: sk-ant-...        # enable the optional LLM extraction path
+      DOCINTEL_WORKER_THREADS: "2"
+    restart: unless-stopped
+volumes:
+  docintel-data:
